@@ -1,0 +1,76 @@
+{
+  "_name": "English",
+  "_dir": "ltr",
+
+  "meta_title": "claude-checkup: what can Claude do on this computer?",
+  "meta_description": "A read-only, offline, single-file Python script that checks whether Claude Code is really confined to your project folders, and whether Claude Desktop still holds code or traces of the Umber Finch test.",
+
+  "skip": "Skip to content",
+  "nav_label": "Project links",
+  "nav_source": "Read the source",
+  "lang_label": "Language",
+
+  "hero_kicker": "Read-only · Offline · One file, no dependency",
+  "hero_title": "What can Claude do on this computer?",
+  "hero_lede": "<strong>claude_checkup.py</strong> is a small script you can read before you run it. In a few seconds it tells you whether Claude Code is really confined to each project's folder, and whether Claude Desktop still carries code or traces of the “Umber Finch” fraud-prevention test.",
+  "step_download": "Download it",
+  "step_read": "Read it first: one file, standard library only",
+  "step_run": "Run it",
+  "run_hint": "Python 3.8 or later, on macOS, Linux and Windows (there, type <code>python</code> instead of <code>python3</code>). Add <code>--project PATH</code> to check a single folder, and <code>--anonymous</code> to hide project names before you share the report.",
+
+  "promises_title": "What the script allows itself",
+  "promises": [
+    "<strong>It only reads.</strong> Local configuration and log files, nothing else. It writes nothing and deletes nothing.",
+    "<strong>It stays offline.</strong> It opens no connection: nothing leaves your computer.",
+    "<strong>It starts nothing.</strong> No other program is launched, not even Claude.",
+    "<strong>It shows no content.</strong> It reports counts and states, never the content of your rules, tokens or logs.",
+    "<strong>It needs nothing.</strong> One file, Python 3.8 or later, standard library only."
+  ],
+  "promises_note": "You do not have to take this on trust. The file is short enough to read, and <a href='{{tests_url}}'>automated tests</a> reject any change that would import a network module, open a file for writing or print the content of a rule.",
+
+  "sample_title": "What the report looks like",
+  "sample_intro": "An example on a made-up home folder. The script itself prints it each time this page is built, so it is exactly what you will see.",
+
+  "checks_title": "What it checks",
+  "code_items": [
+    "Is the <strong>sandbox</strong> on for shell commands, with file protection? Can a blocked command simply be rerun outside it?",
+    "Are <strong>reads and writes outside the project</strong> blocked for Claude's file tools, and is your version recent enough for those settings to apply?",
+    "Can Claude start in, or be switched to, the <strong>mode that asks for no permission</strong> (<code>bypassPermissions</code>)?",
+    "Are there <strong>very broad rules</strong> such as <code>Bash(*)</code> or <code>Read(~/**)</code>, or extra folders that open your whole home folder?",
+    "Which <strong>MCP servers and hooks</strong> are set up? They run outside the sandbox, with your rights.",
+    "<strong>Project by project</strong>: what each repository's own settings add or take away."
+  ],
+  "desktop_intro": "According to <a href='{{url_support}}'>Anthropic</a>, a fraud-prevention test ran in Claude Desktop from 15 to 27 December 2026. The company says it has ended the test and is removing its code from the app. The script looks for what may be left of it:",
+  "desktop_items": [
+    "whether the installed application <strong>still contains the module</strong>, or is a version from which it was removed;",
+    "the three <strong>trace files</strong> the test could leave behind, with what each one does and does not show;",
+    "the <strong>log line</strong> written when the module started."
+  ],
+  "desktop_note": "Finding nothing is not proof that the test never ran: logs are erased over time. The meaning of each trace comes from the analysis published in <a href='{{url_layoutxml}}'>LayoutXML/Umber-Finch-check</a>.",
+
+  "reading_title": "Reading the result",
+  "reading_intro": "Each project you have opened with Claude Code gets one of three states.",
+  "locked_text": "The folder is enforced for files and for commands: sandbox on, no rerun outside it, reads and writes outside the project blocked, no excluded command and no extra folder.",
+  "partial_text": "Some of these protections are in place, but not all. The report names the missing ones.",
+  "open_text": "None of these protections applies to the project.",
+  "levels_text": "Every line of the report starts with a level: <span class='tag ok'>{{script.level_OK}}</span> nothing to do, <span class='tag info'>{{script.level_INFO}}</span> good to know, <span class='tag warn'>{{script.level_WARN}}</span> worth a look, <span class='tag risk'>{{script.level_RISK}}</span> fix this first. The exit code is 0 when there is no warning and no risk, 1 otherwise.",
+
+  "settings_title": "The settings behind “locked”",
+  "settings_intro": "These are the settings the script looks for, here in <code>~/.claude/settings.json</code>. Each one is described in the <a href='{{url_settings}}'>Claude Code settings reference</a>.",
+  "settings_note": "They are strict on purpose: a command that really needs another folder will be refused until you allow it. Expect to adjust them to the way you work.",
+
+  "limits_title": "What it cannot tell you",
+  "limits": [
+    "It checks the configuration, not the behaviour. Do the short manual test printed at the end of the report.",
+    "It cannot see settings pushed remotely by an organization, nor the options given when Claude is launched. In Claude Code, type <code>/status</code>.",
+    "Anthropic's own documentation says that the Bash sandbox <a href='{{url_sandbox}}'>is not a security boundary</a>. “Locked” describes your settings, it is not a guarantee. For real isolation, run Claude Code in a <a href='{{url_sandbox_env}}'>container or virtual machine</a>.",
+    "Finding no trace of Umber Finch does not prove that it never ran."
+  ],
+
+  "translate_title": "In your language",
+  "translate_text": "The script and this page are available in: {{language_list}}. Adding a language means translating two short files, and <a href='{{contributing_url}}'>the contributing guide</a> explains how.",
+
+  "footer_license": "Free software, published under the <a href='{{license_url}}'>MIT license</a>. <a href='{{repo_url}}'>Source code and issues on GitHub</a>.",
+  "footer_disclaimer": "Independent project, not affiliated with Anthropic. Claude is a trademark of Anthropic.",
+  "footer_privacy": "This page runs no script and loads nothing from third parties."
+}

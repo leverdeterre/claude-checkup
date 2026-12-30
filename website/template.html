@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="{{_code}}" dir="{{_dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>{{meta_title}}</title>
+<meta name="description" content="{{meta_description}}">
+<link rel="canonical" href="{{canonical}}">
+{{alternates}}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{meta_title}}">
+<meta property="og:description" content="{{meta_description}}">
+<meta property="og:url" content="{{canonical}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101319'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='%235ad19a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #faf9f6; --panel: #ffffff; --chip: #efede6; --ink: #16181d; --muted: #565c6a; --line: #e2e0d8;
+  --accent: #0b6e4f; --ok: #17794a; --info: #1f5fa8; --warn: #8f5100; --risk: #b3261e;
+  --term-bg: #101319; --term-line: #232833; --term-ink: #dfe3ea; --term-muted: #8b93a3;
+  --t-ok: #5ad19a; --t-info: #74b3f5; --t-warn: #e8b04b; --t-risk: #f58276;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0f13; --panel: #14171d; --chip: #1d2129; --ink: #e8eaef; --muted: #a0a7b5; --line: #252a33;
+    --accent: #5ad19a; --ok: #5ad19a; --info: #74b3f5; --warn: #e8b04b; --risk: #f58276;
+    --term-bg: #07090c; --term-line: #1c212a;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 var(--sans); }
+.wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem; }
+a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: .09em; text-underline-offset: .2em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+code, pre { font-family: var(--mono); }
+code { font-size: .88em; }
+p code, li code, dd code { padding: .12em .38em; border-radius: 5px; background: var(--chip); white-space: nowrap; }
+pre { margin: 0; padding: .85rem 1rem; overflow-x: auto; border-radius: 10px; background: var(--term-bg); color: var(--term-ink); font-size: .84rem; line-height: 1.6; }
+pre code { padding: 0; border-radius: 0; background: none; font-size: inherit; white-space: inherit; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 1; padding: .5rem .8rem; background: var(--panel); border-radius: 6px; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: .55rem; font: 600 1rem var(--mono); text-decoration: none; }
+.brand::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: var(--ok); }
+.top nav { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.25rem; font-size: .95rem; }
+.langs { display: inline-flex; gap: .15rem; padding: .2rem; border: 1px solid var(--line); border-radius: 999px; }
+.langs a { padding: .1rem .7rem; border-radius: 999px; font-size: .88rem; text-decoration: none; }
+.langs a[aria-current] { background: var(--ink); color: var(--bg); }
+
+section { padding: clamp(2.25rem, 5vw, 3.5rem) 0; border-top: 1px solid var(--line); }
+.hero { padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(2.25rem, 5vw, 3.5rem); border-top: 0; }
+.kicker { margin: 0 0 1.1rem; font: 500 .8rem/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { max-width: 18ch; margin: 0; font-size: clamp(2.2rem, 6.2vw, 4rem); font-weight: 700; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+h2 { margin: 0 0 1.25rem; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+h3 { margin: 0 0 .6rem; font-size: 1.12rem; }
+.lede { max-width: 44rem; margin: 1.5rem 0 0; font-size: clamp(1.08rem, 1.6vw, 1.25rem); color: var(--muted); }
+.lede strong { font-weight: 600; color: var(--ink); }
+.intro { max-width: 44rem; margin: 0 0 1.5rem; color: var(--muted); }
+.note { max-width: 44rem; margin: 1.25rem 0 0; font-size: .93rem; color: var(--muted); }
+
+.steps { display: grid; gap: .7rem; max-width: 46rem; margin: 2.25rem 0 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); gap: .2rem .7rem; counter-increment: step; }
+.steps li::before { content: counter(step); grid-row: span 2; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1px solid var(--line); border-radius: 50%; font: 600 .85rem var(--mono); color: var(--muted); }
+.steps span { padding-top: .15rem; font-size: .92rem; color: var(--muted); }
+
+.promises { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.promises li { padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-size: .97rem; color: var(--muted); }
+.promises strong { display: block; margin-bottom: .2rem; color: var(--ink); }
+@media (min-width: 34rem) { .promises { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 52rem) {
+  .promises { grid-template-columns: repeat(6, 1fr); }
+  .promises li { grid-column: span 2; }
+  .promises li:nth-child(n+4) { grid-column: span 3; }
+}
+
+.term { margin: 0; overflow: hidden; border: 1px solid var(--term-line); border-radius: 12px; background: var(--term-bg); box-shadow: 0 18px 40px -26px rgba(0, 0, 0, .5); }
+.term figcaption { display: flex; gap: .6rem; padding: .6rem 1.1rem; border-bottom: 1px solid var(--term-line); font: .8rem var(--mono); color: var(--term-muted); }
+.term figcaption::before { content: "$"; color: var(--t-ok); }
+.term pre { padding: 1rem 1.1rem; border-radius: 0; }
+@media (max-width: 34rem) { .term pre { font-size: .74rem; } }
+.term b { font-weight: 600; color: #ffffff; }
+.term .tip { color: var(--term-muted); }
+.term .ok { color: var(--t-ok); } .term .info { color: var(--t-info); }
+.term .warn { color: var(--t-warn); } .term .risk { color: var(--t-risk); }
+
+.cols { display: grid; gap: 1.25rem; }
+.cols > * { min-width: 0; }
+@media (min-width: 52rem) { .cols { grid-template-columns: 1fr 1fr; } }
+.card { padding: 1.4rem 1.5rem; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.card p { margin: 0 0 .5rem; }
+.card ul, .plain { margin: 0; padding-left: 1.15rem; }
+.card li, .plain li { margin: .55rem 0; }
+.card li::marker, .plain li::marker { color: var(--accent); }
+.card .note { margin-top: 1rem; }
+.plain { max-width: 46rem; }
+
+.states { display: grid; margin: 0 0 1.5rem; }
+.states div { display: grid; gap: .3rem 1.25rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.states dt, .states dd { margin: 0; }
+.states dd { color: var(--muted); }
+@media (min-width: 40rem) { .states div { grid-template-columns: 8.5rem 1fr; align-items: baseline; } }
+.tag { display: inline-block; padding: .05rem .5rem; border: 1px solid currentColor; border-radius: 6px; font: 600 .8rem/1.55 var(--mono); white-space: nowrap; }
+.tag.ok { color: var(--ok); } .tag.info { color: var(--info); } .tag.warn { color: var(--warn); } .tag.risk { color: var(--risk); }
+
+footer { padding: 2rem 0 3rem; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+footer p { max-width: 46rem; margin: 0 0 .6rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="{{home}}">claude-checkup</a>
+    <nav aria-label="{{nav_label}}">
+      <a href="{{source_url}}">{{nav_source}}</a>
+      <a href="{{repo_url}}">GitHub</a>
+      <span class="langs" role="group" aria-label="{{lang_label}}">{{switcher}}</span>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="kicker">{{hero_kicker}}</p>
+      <h1>{{hero_title}}</h1>
+      <p class="lede">{{hero_lede}}</p>
+      <ol class="steps">
+        <li><span>{{step_download}}</span><pre><code>curl -fsSLO {{raw_url}}</code></pre></li>
+        <li><span>{{step_read}}</span><pre><code>less claude_checkup.py</code></pre></li>
+        <li><span>{{step_run}}</span><pre><code>python3 claude_checkup.py</code></pre></li>
+      </ol>
+      <p class="note">{{run_hint}}</p>
+    </section>
+
+    <section aria-labelledby="promises">
+      <h2 id="promises">{{promises_title}}</h2>
+      <ul class="promises">{{promises}}</ul>
+      <p class="note">{{promises_note}}</p>
+    </section>
+
+    <section aria-labelledby="sample">
+      <h2 id="sample">{{sample_title}}</h2>
+      <p class="intro">{{sample_intro}}</p>
+      <figure class="term">
+        <figcaption>python3 claude_checkup.py</figcaption>
+        <pre tabindex="0"><code>{{sample}}</code></pre>
+      </figure>
+    </section>
+
+    <section aria-labelledby="checks">
+      <h2 id="checks">{{checks_title}}</h2>
+      <div class="cols">
+        <div class="card">
+          <h3>Claude Code</h3>
+          <ul>{{code_items}}</ul>
+        </div>
+        <div class="card">
+          <h3>Claude Desktop</h3>
+          <p>{{desktop_intro}}</p>
+          <ul>{{desktop_items}}</ul>
+          <p class="note">{{desktop_note}}</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="reading">
+      <h2 id="reading">{{reading_title}}</h2>
+      <p class="intro">{{reading_intro}}</p>
+      <dl class="states">
+        <div><dt><span class="tag ok">{{script.state_locked}}</span></dt><dd>{{locked_text}}</dd></div>
+        <div><dt><span class="tag warn">{{script.state_partial}}</span></dt><dd>{{partial_text}}</dd></div>
+        <div><dt><span class="tag risk">{{script.state_open}}</span></dt><dd>{{open_text}}</dd></div>
+      </dl>
+      <p class="intro">{{levels_text}}</p>
+    </section>
+
+    <section aria-labelledby="settings">
+      <h2 id="settings">{{settings_title}}</h2>
+      <p class="intro">{{settings_intro}}</p>
+      <pre tabindex="0"><code>{
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "failIfUnavailable": true
+  },
+  "permissions": {
+    "blockReadsOutsideWorkingDirectories": true,
+    "blockWritesOutsideWorkingDirectories": true,
+    "disableBypassPermissionsMode": "disable"
+  }
+}</code></pre>
+      <p class="note">{{settings_note}}</p>
+    </section>
+
+    <section aria-labelledby="limits">
+      <h2 id="limits">{{limits_title}}</h2>
+      <ul class="plain">{{limits}}</ul>
+    </section>
+
+    <section aria-labelledby="translate">
+      <h2 id="translate">{{translate_title}}</h2>
+      <p class="intro">{{translate_text}}</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>{{footer_license}}</p>
+    <p>{{footer_disclaimer}}</p>
+    <p>{{footer_privacy}}</p>
+  </footer>
+</div>
+</body>
+</html>
