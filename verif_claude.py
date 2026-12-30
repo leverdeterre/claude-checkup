@@ -249,6 +249,8 @@ def claude_code_version():
     real = Path(os.path.realpath(binary))
     if real.parent.name == "versions":
         return True, parse_version(real.name)
+    if "Caskroom" in real.parts:  # Homebrew: .../Caskroom/claude-code/2.1.300/claude
+        return True, parse_version(real.parent.name)
     for parent in list(real.parents)[:4]:
         package = parent / "package.json"
         if package.is_file():
