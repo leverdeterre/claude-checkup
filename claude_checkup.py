@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: MIT
 """
-verif_claude.py - What can Claude do on this computer?
+claude_checkup.py - What can Claude do on this computer?
 
 Checks two things:
   1. Claude Code    : is it really confined to each project's folder?
@@ -16,11 +17,11 @@ WHAT THIS SCRIPT DOES
   Read it before running it: a good habit for any script.
 
 USAGE (Python 3.8 or later, no dependency; macOS, Linux, Windows)
-  python3 verif_claude.py                     every known project
-  python3 verif_claude.py --project ~/my-app  one project
-  python3 verif_claude.py --anonymous         hide project names
+  python3 claude_checkup.py                     every known project
+  python3 claude_checkup.py --project ~/my-app  one project
+  python3 claude_checkup.py --anonymous         hide project names
                                               (use before sharing the output)
-  python3 verif_claude.py --lang fr           pick the language (en, fr);
+  python3 claude_checkup.py --lang fr           pick the language (en, fr);
                                               default: your system language
 
 LIMITS
@@ -41,8 +42,10 @@ EN FRANÇAIS
   Ce script vérifie ce que Claude peut faire sur cet ordinateur. Il ne fait
   que lire des fichiers locaux : il n'écrit rien, ne lance aucun programme et
   n'utilise pas le réseau. Il s'affiche en français si votre système est en
-  français, ou avec : python3 verif_claude.py --lang fr
+  français, ou avec : python3 claude_checkup.py --lang fr
   Les options --projet et --anonyme fonctionnent aussi. Voir README.fr.md.
+
+Project: https://github.com/leverdeterre/claude-checkup
 
 Sources:
   https://code.claude.com/docs/en/permissions
