@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# A newer push replaces the runs of an older one on the same branch.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   tests:
     name: Python ${{ matrix.python }} on ${{ matrix.os }}
@@ -20,7 +25,9 @@ jobs:
           - { os: ubuntu-24.04, python: "3.8" }
           - { os: windows-latest, python: "3.8" }
           - { os: ubuntu-latest, python: "3.x" }
-          - { os: macos-latest, python: "3.x" }
+          # Intel image: GitHub's arm64 macOS runners (macos-latest) are often short
+          # of capacity, and a job that finds no runner within 15 minutes is cancelled.
+          - { os: macos-26-intel, python: "3.x" }
           - { os: windows-latest, python: "3.x" }
     steps:
       - uses: actions/checkout@v7
