@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{_code}}" dir="{{_dir}}">
+<head>
+<meta charset="utf-8">
+<title>{{meta_title}}</title>
+<style>
+/* The picture shown when the page is shared (1200 x 630). See CONTRIBUTING.md to produce it. */
+html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; background: #101319; color: #e8eaef; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.card { box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; width: 1200px; height: 630px; padding: 60px 72px 56px; }
+.brand { display: flex; align-items: center; gap: 16px; font: 600 30px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.brand::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: #5ad19a; }
+h1 { max-width: 1000px; margin: 0; font-size: 78px; font-weight: 700; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+pre { margin: 0; font: 500 29px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #dfe3ea; }
+.ok { color: #5ad19a; } .warn { color: #e8b04b; } .risk { color: #f58276; }
+.kicker { font: 500 22px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .07em; text-transform: uppercase; color: #8b93a3; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand">claude-checkup</div>
+  <h1>{{hero_title}}</h1>
+  <pre>{{card_lines}}</pre>
+  <div class="kicker">{{hero_kicker}}</div>
+</div>
+</body>
+</html>

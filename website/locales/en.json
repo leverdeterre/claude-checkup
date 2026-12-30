@@ -1,6 +1,7 @@
 {
   "_name": "English",
   "_dir": "ltr",
+  "_og_locale": "en_US",
   "meta_title": "claude-checkup: what can Claude do on this computer?",
   "meta_description": "A read-only, offline, single-file Python script that checks whether Claude Code is really confined to your project folders, and whether Claude Desktop still holds code or traces of the Umber Finch test.",
   "skip": "Skip to content",

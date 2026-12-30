@@ -3,6 +3,8 @@
 
     python3 website/build.py [OUTPUT_FOLDER]     (default: _site)
     python3 website/build.py --sample fr         prints the sample report only
+    python3 website/build.py --cards FOLDER      writes og-<code>.html, the source of
+                                                 the pictures shown when the page is shared
 
     template.html + locales/en.json  ->  index.html
     template.html + locales/fr.json  ->  fr/index.html
@@ -19,6 +21,10 @@ Those whose name starts with "meta_" go into attributes: plain text only.
 The sample report is not written by hand: this script runs claude_checkup.py on
 a made-up home folder, in each language, and shows what it really prints.
 
+assets/og-<code>.png is the picture shown when the page is shared. It is a
+1200 x 630 screenshot of card.html filled in for that language (--cards); a
+language without its own picture uses the English one.
+
 To add a language: add locales/<code>.json here and the matching block in
 MESSAGES. Standard library only, Python 3.8 or later.
 """
@@ -29,6 +35,7 @@ import io
 import json
 import os
 import re
+import shutil
 import struct
 import sys
 import tempfile
@@ -123,6 +130,19 @@ def as_terminal(report, lang):
     return "\n".join(lines)
 
 
+def card_lines(lang):
+    """Three lines of a report, with the words of the script, for the shared picture."""
+    messages = vc.MESSAGES[lang]
+    width = max(len(messages["level_" + level]) for level in vc.COLORS) + 2
+    rows = (("OK", "api", "state_locked"), ("WARN", "website", "state_partial"),
+            ("RISK", "legacy-tool", "state_open"))
+    return "\n".join(
+        '<span class="{}">{}</span> {}'.format(
+            level.lower(), "[{}]".format(messages["level_" + level]).ljust(width),
+            html.escape(messages["project_line"].format(name="~/projects/" + name, state=messages[state])))
+        for level, name, state in rows)
+
+
 # --------------------------------------------------------------------- Pages
 
 def load_locales():
@@ -158,26 +178,49 @@ def render(template, values):
     return template
 
 
+def page_values(code, locales, repository):
+    """Everything a template can use for one language, before the computed links."""
+    values = dict(links(repository))
+    for key, text in locales[code].items():
+        if isinstance(text, list):
+            text = "".join("<li>{}</li>".format(item) for item in text)
+        values[key] = html.escape(text, quote=True) if key.startswith("meta_") else text
+    values.update(("script." + key, html.escape(text, quote=False))
+                  for key, text in vc.MESSAGES[code].items())
+    values.update(_code=code, card_lines=card_lines(code), desktop_fixed=vc.fmt(vc.V_DESKTOP_FIXED))
+    return values
+
+
+def write_cards(output, repository=REPOSITORY):
+    """Writes og-<code>.html: open it at 1200 x 630 and save the picture in assets/."""
+    template = (HERE / "card.html").read_text(encoding="utf-8")
+    locales = load_locales()
+    Path(output).mkdir(parents=True, exist_ok=True)
+    for code in locales:
+        target = Path(output) / "og-{}.html".format(code)
+        target.write_text(render(template, page_values(code, locales, repository)), encoding="utf-8")
+        print("{} -> {}".format(code, target))
+    return sorted(locales)
+
+
 def build(output, repository=REPOSITORY, site_url=None):
     owner, name = repository.split("/", 1)
     site_url = (site_url or "https://{}.github.io/{}".format(owner.lower(), name)).rstrip("/") + "/"
     template = (HERE / "template.html").read_text(encoding="utf-8")
     locales = load_locales()
     codes = sorted(locales, key=lambda code: (code != vc.DEFAULT_LANG, code))
+    Path(output).mkdir(parents=True, exist_ok=True)
+    pictures = sorted(path.name for path in (HERE / "assets").glob("*.png"))
+    for picture in pictures:
+        shutil.copyfile(str(HERE / "assets" / picture), str(Path(output) / picture))
 
     for code in codes:
         root = "" if code == vc.DEFAULT_LANG else "../"
-        values = dict(links(repository))
-        for key, text in locales[code].items():
-            if isinstance(text, list):
-                text = "".join("<li>{}</li>".format(item) for item in text)
-            values[key] = html.escape(text, quote=True) if key.startswith("meta_") else text
-        values.update(("script." + key, html.escape(text, quote=False))
-                      for key, text in vc.MESSAGES[code].items())
+        values = page_values(code, locales, repository)
+        picture = "og-{}.png".format(code)
         values.update(
-            _code=code,
+            og_image=site_url + (picture if picture in pictures else "og-{}.png".format(vc.DEFAULT_LANG)),
             home="./",
-            desktop_fixed=vc.fmt(vc.V_DESKTOP_FIXED),
             canonical=site_url + page_address(code),
             language_list=", ".join(locales[other]["_name"] for other in codes),
             alternates="\n".join(
@@ -202,6 +245,8 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["--sample"]:
         sys.stdout.reconfigure(encoding="utf-8")
         print(sample_report(sys.argv[2] if len(sys.argv) > 2 else vc.DEFAULT_LANG))
+    elif sys.argv[1:2] == ["--cards"] and len(sys.argv) > 2:
+        write_cards(sys.argv[2], os.environ.get("GITHUB_REPOSITORY") or REPOSITORY)
     else:
         build(sys.argv[1] if len(sys.argv) > 1 else HERE.parent / "_site",
               os.environ.get("GITHUB_REPOSITORY") or REPOSITORY, os.environ.get("SITE_URL"))

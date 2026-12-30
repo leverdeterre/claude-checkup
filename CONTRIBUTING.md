@@ -37,7 +37,13 @@ A language is complete when the script and the web page both have it. The tests 
    - `_name` is the name of the language in that language, as shown in the language switcher.
 3. **Check.** Run `python3 -m unittest`, then `python3 claude_checkup.py --lang <code>` and `python3 website/build.py`, and open `_site/<code>/index.html`.
 
-A translated README (`README.<code>.md`) is welcome but optional.
+A translated README (`README.<code>.md`) is welcome but optional. So is the picture shown when the page is shared on a social network; without one, the English picture is used. To make it, write the cards and take a 1200 x 630 screenshot of yours, for example with Chrome:
+
+```sh
+python3 website/build.py --cards /tmp/cards
+chrome --headless --window-size=1200,630 --hide-scrollbars \
+  --screenshot=website/assets/og-<code>.png /tmp/cards/og-<code>.html
+```
 
 ## Add or change a check
 

@@ -5,6 +5,7 @@ import importlib.util
 import io
 import json
 import re
+import struct
 import tempfile
 import unittest
 from pathlib import Path
@@ -98,6 +99,27 @@ class Pages(unittest.TestCase):
                 for forbidden in ("<script", "<iframe", "<img", " src=", "@import", "url(", "onclick"):
                     self.assertNotIn(forbidden, page)
                 self.assertEqual(re.findall(r'<link rel="(?!canonical|alternate|icon)', page), [])
+
+    def test_pages_have_a_picture_for_sharing(self):
+        for code, page in self.pages.items():
+            with self.subTest(language=code):
+                address = re.search(r'<meta property="og:image" content="([^"]+)">', page).group(1)
+                self.assertEqual(address, "https://example.org/base/og-{}.png".format(code))
+                self.assertIn('<meta name="twitter:image" content="{}">'.format(address), page)
+                picture = (self.out / address.rsplit("/", 1)[1]).read_bytes()
+                self.assertEqual(picture[:8], b"\x89PNG\r\n\x1a\n")
+                self.assertEqual(struct.unpack(">II", picture[16:24]), (1200, 630))
+
+    def test_the_shared_picture_is_drawn_with_the_words_of_the_script(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            codes = build.write_cards(tmp, "someone/project")
+            for code in codes:
+                card = (Path(tmp) / "og-{}.html".format(code)).read_text(encoding="utf-8")
+                self.assertNotIn("{{", card)
+                self.assertIn(LOCALES[code]["hero_title"], card)
+                for state in ("state_locked", "state_partial", "state_open"):
+                    self.assertIn(vc.MESSAGES[code][state], card)
+        self.assertEqual(sorted(codes), sorted(LOCALES))
 
     def test_the_sample_is_what_the_script_really_prints(self):
         for code, page in self.pages.items():

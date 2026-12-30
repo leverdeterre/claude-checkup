@@ -1,6 +1,7 @@
 {
   "_name": "Français",
   "_dir": "ltr",
+  "_og_locale": "fr_FR",
   "meta_title": "claude-checkup : que peut faire Claude sur cet ordinateur ?",
   "meta_description": "Un script Python d'un seul fichier, en lecture seule et sans réseau, qui vérifie si Claude Code est vraiment limité aux dossiers de vos projets et s'il reste dans Claude Desktop du code ou des traces du test Umber Finch.",
   "skip": "Aller au contenu",
