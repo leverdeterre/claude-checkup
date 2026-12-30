@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 import claude_checkup as vc
-from tests.test_claude_checkup import RunCase
+from tests.test_claude_checkup import RunCase, make_asar
 
 ROOT = Path(__file__).resolve().parent.parent
 READMES = {"en": ROOT / "README.md", "fr": ROOT / "README.fr.md"}
@@ -141,6 +141,42 @@ class Examples(RunCase):
                 self.assertIn(
                     "```text\n" + build.sample_report(code) + "\n```", path.read_text(encoding="utf-8"),
                     "update the example with:  python3 website/build.py --sample " + code)
+
+    def test_each_umber_finch_sign_is_documented_with_its_real_level(self):
+        template = (ROOT / "website/template.html").read_text(encoding="utf-8")
+        rows = re.findall(r'<tr data-sign="([^"]+)" data-level="(\w+)">.*?class="tag (\w+)">\{\{script\.level_(\w+)\}\}',
+                          template)
+        messages = {"umber-finch.bin": "module_present", "umber-finch.json": "trace_requested",
+                    "umber-finch-2.json": "trace_activated", "umber-finch-3.json": "trace_accepted",
+                    "worker forked": "log_started"}
+        self.assertEqual(sorted(sign for sign, _, _, _ in rows), sorted(messages))
+        self.patch("MAC", True)
+        self.write("Library/Application Support/Claude/config.json", {})
+        for sign, level, css, shown in rows:
+            with self.subTest(sign=sign):
+                self.assertEqual((css, shown), (level.lower(), level))
+                self.patch("desktop_apps", lambda: [])
+                if sign.endswith(".bin"):
+                    made = make_asar(self.home / "Claude.app/app.asar", [sign])
+                    self.patch("desktop_apps", lambda: [((20, 3155, 1), made)])
+                elif sign.endswith(".json"):
+                    made = self.write("Library/Application Support/Claude/" + sign, {})
+                else:
+                    made = self.write("Library/Logs/Claude/main.log", "[umber-finch] {}\n".format(sign))
+                report = self.check()[1]
+                made.unlink()
+                needle = vc.MESSAGES["en"][messages[sign]].split("}")[-1]
+                lines = [line for line in report.splitlines() if needle in line]
+                self.assertEqual(len(lines), 1, report)
+                self.assertTrue(lines[0].startswith("  [{}]".format(vc.MESSAGES["en"]["level_" + level])), lines[0])
+                for code, path in READMES.items():
+                    documented = dict(re.findall(r"^\| `(?:\[umber-finch\] )?([\w.\- ]+)`[^|]*\| `\[(\w+)\]` \|",
+                                                 path.read_text(encoding="utf-8"), re.M))
+                    self.assertEqual(documented.get(sign), vc.MESSAGES[code]["level_" + level], path.name)
+
+    def test_documented_desktop_version_is_the_one_the_script_uses(self):
+        for path in READMES.values():
+            self.assertIn(vc.fmt(vc.V_DESKTOP_FIXED), path.read_text(encoding="utf-8"), path.name)
 
     def test_readmes_name_the_real_options_and_versions(self):
         for path in READMES.values():

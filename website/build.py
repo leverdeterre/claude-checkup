@@ -177,6 +177,7 @@ def build(output, repository=REPOSITORY, site_url=None):
         values.update(
             _code=code,
             home="./",
+            desktop_fixed=vc.fmt(vc.V_DESKTOP_FIXED),
             canonical=site_url + page_address(code),
             language_list=", ".join(locales[other]["_name"] for other in codes),
             alternates="\n".join(

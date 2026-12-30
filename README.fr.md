@@ -9,9 +9,11 @@
 `claude_checkup.py` est un petit script que vous pouvez lire avant de le lancer. Il vérifie deux choses :
 
 1. **Claude Code** : est-il vraiment limité au dossier de chaque projet ?
-2. **Claude Desktop** : reste-t-il du code, ou des traces, du test antifraude « Umber Finch » (du 15 au 27 décembre 2026) ?
+2. **Claude Desktop** : reste-t-il du code, ou des traces, du test antifraude « Umber Finch » qu'Anthropic a mené du 15 au 27 décembre 2026 ? Sources : [la déclaration d'Anthropic](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) (en anglais) et l'analyse indépendante [LayoutXML/Umber-Finch-check](https://github.com/LayoutXML/Umber-Finch-check). [Ce qu'était ce test](#quétait-le-test--umber-finch--) est résumé plus bas.
 
-Il lit des fichiers de configuration locaux et affiche un rapport. Il ne fait rien d'autre.
+Les deux contrôles sont indépendants : le premier regarde comment Claude Code est configuré et n'a rien à voir avec Umber Finch ; le second ne concerne que l'application Claude Desktop.
+
+Le script lit des fichiers de configuration locaux et affiche un rapport. Il ne fait rien d'autre.
 
 ## Le lancer
 
@@ -118,13 +120,32 @@ Chaque ligne commence par un niveau : `[OK]` rien à faire, `[INFO]` bon à savo
 
 **Claude Desktop**
 
-D'après [Anthropic](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude), un test antifraude a tourné dans Claude Desktop du 15 au 27 décembre 2026. L'entreprise indique y avoir mis fin et retirer son code de l'application. Le script cherche ce qu'il peut en rester :
+Le script cherche ce qu'il peut rester du test « Umber Finch » : le module à l'intérieur de l'application, trois fichiers-traces et une ligne de journal. La section suivante explique chacun d'eux.
 
-- si l'application installée contient encore le module, ou s'il s'agit d'une version dont il a été retiré ;
-- les trois fichiers-traces que le test a pu laisser, avec ce que chacun montre et ne montre pas ;
-- la ligne de journal écrite au démarrage du module.
+## Qu'était le test « Umber Finch » ?
 
-La signification de chaque trace vient de l'analyse publiée dans [LayoutXML/Umber-Finch-check](https://github.com/LayoutXML/Umber-Finch-check).
+« Umber Finch » est le nom d'un module, et des fichiers qu'il a laissés, issus d'un test antifraude qu'Anthropic a mené dans Claude Desktop en décembre 2026. Voici ce qu'en dit [la déclaration d'Anthropic](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) (en anglais) :
+
+- **Quand et pour qui.** Du 15 au 27 décembre 2026, sur moins de 10 % des comptes Free, Pro, Max et Ultra utilisant l'application de bureau. Il n'a pas tourné sur les offres Team et Enterprise, sur les comptes API, ni dans Claude Code en terminal.
+- **Pourquoi.** Pour aider à repérer les comptes à l'origine d'une vague d'abus : de faux comptes créés en masse puis revendus.
+- **Ce qu'il a collecté.** Des informations sur l'ordinateur : identifiants de l'appareil (hachés sur l'ordinateur avant l'envoi, à une exception près qu'Anthropic dit avoir hachée avant de la conserver), matériel, réglages du système et de sécurité, réglages réseau comme l'usage d'un VPN, réglages régionaux, ordinateur géré ou accédé à distance, et présence de certains outils. Anthropic affirme n'avoir lu ni les conversations, ni les documents, ni ce qui était saisi.
+- **Ce qu'Anthropic reconnaît.** Que ce code était « plus large que ce que le test exigeait » et aurait pu permettre d'accéder à des données qui n'ont pas été collectées.
+- **La suite.** Le test est désactivé pour tout le monde, Anthropic dit supprimer les données collectées, et la mise à jour de Claude Desktop retire le code, désormais inactif (version 20.3155.2 ou plus sur le canal « stable », celui par défaut).
+- **Ailleurs.** Anthropic indique que le test n'a jamais tourné dans Claude Code. Ses applications iOS et Android contenaient en revanche du code pour un test similaire, désactivé lui aussi et retiré par une prochaine mise à jour. Ce script ne peut pas vérifier un téléphone.
+
+### Ce que le script appelle « code » et « traces »
+
+Le **code**, c'est le module du test, livré à l'intérieur de l'application elle-même. Les **traces**, ce sont de petits fichiers, et une ligne de journal, que l'application a écrits sur votre ordinateur à mesure que la vérification avançait. Le script cherche ces cinq signes et n'affiche rien de leur contenu.
+
+| Signe | Niveau | Ce qu'il vous apprend |
+| --- | --- | --- |
+| `umber-finch.bin`, dans l'application Claude Desktop | `[RISQUE]` | Le code est encore présent dans votre version de l'application. Anthropic l'a désactivé ; la mise à jour de l'application le retire. |
+| `umber-finch.json`, dans le dossier de données de l'application | `[INFO]` | L'application a demandé aux serveurs d'Anthropic s'il fallait lancer la vérification. Selon Anthropic, ce fichier seul ne signifie pas que la vérification a tourné ni que quoi que ce soit a été collecté. |
+| `umber-finch-2.json`, dans le même dossier | `[ATTENTION]` | Le module a été activé : le serveur avait envoyé la clé qui le déverrouille. |
+| `umber-finch-3.json`, dans le même dossier | `[ATTENTION]` | Le serveur a accepté un rapport : la vérification est allée jusqu'au bout. |
+| `[umber-finch] worker forked`, dans les journaux de l'application | `[ATTENTION]` | Le module a démarré. Les journaux s'effacent avec le temps : ne pas trouver cette ligne ne prouve donc rien. |
+
+Ce qui est dit ici du code et du premier fichier vient de [la déclaration d'Anthropic](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude). Les noms et la signification des autres traces viennent d'une analyse indépendante, [LayoutXML/Umber-Finch-check](https://github.com/LayoutXML/Umber-Finch-check), réalisée en lisant le code de l'application. Cette analyse précise aussi qu'un fichier absent n'exclut pas qu'un rapport ait été envoyé.
 
 ## Les réglages derrière « verrouillé »
 

@@ -1,23 +1,19 @@
 {
   "_name": "Français",
   "_dir": "ltr",
-
   "meta_title": "claude-checkup : que peut faire Claude sur cet ordinateur ?",
   "meta_description": "Un script Python d'un seul fichier, en lecture seule et sans réseau, qui vérifie si Claude Code est vraiment limité aux dossiers de vos projets et s'il reste dans Claude Desktop du code ou des traces du test Umber Finch.",
-
   "skip": "Aller au contenu",
   "nav_label": "Liens du projet",
   "nav_source": "Lire le code",
   "lang_label": "Langue",
-
   "hero_kicker": "Lecture seule · Sans réseau · Un fichier, aucune dépendance",
   "hero_title": "Que peut faire Claude sur cet ordinateur&nbsp;?",
-  "hero_lede": "<strong>claude_checkup.py</strong> est un petit script que vous pouvez lire avant de le lancer. En quelques secondes, il vous dit si Claude Code est vraiment limité au dossier de chaque projet, et s'il reste dans Claude Desktop du code ou des traces du test antifraude «&nbsp;Umber Finch&nbsp;».",
+  "hero_lede": "<strong>claude_checkup.py</strong> est un petit script que vous pouvez lire avant de le lancer. En quelques secondes, il vous dit si Claude Code est vraiment limité au dossier de chaque projet, et s'il reste dans Claude Desktop du code ou des traces <a href='#umber-finch'>du test antifraude «&nbsp;Umber Finch&nbsp;»</a> mené par Anthropic en décembre 2026.",
   "step_download": "Téléchargez-le",
   "step_read": "Lisez-le d'abord : un seul fichier, bibliothèque standard uniquement",
   "step_run": "Lancez-le",
   "run_hint": "Python 3.8 ou plus, sous macOS, Linux et Windows (tapez alors <code>python</code> au lieu de <code>python3</code>). Ajoutez <code>--projet CHEMIN</code> pour vérifier un seul dossier, et <code>--anonyme</code> pour masquer les noms de projets avant de partager le rapport.",
-
   "promises_title": "Ce que le script s'autorise",
   "promises": [
     "<strong>Il ne fait que lire.</strong> Des fichiers de configuration et de journalisation locaux, rien d'autre. Il n'écrit rien et ne supprime rien.",
@@ -27,11 +23,10 @@
     "<strong>Il n'a besoin de rien.</strong> Un fichier, Python 3.8 ou plus, bibliothèque standard uniquement."
   ],
   "promises_note": "Vous n'avez pas à le croire sur parole. Le fichier est assez court pour être lu, et des <a href='{{tests_url}}'>tests automatiques</a> refusent toute modification qui importerait un module réseau, ouvrirait un fichier en écriture ou afficherait le contenu d'une règle.",
-
   "sample_title": "À quoi ressemble le rapport",
   "sample_intro": "Un exemple sur un dossier personnel fictif. C'est le script lui-même qui l'affiche à chaque génération de cette page : vous verrez exactement la même chose.",
-
   "checks_title": "Ce qu'il vérifie",
+  "checks_intro": "Deux contrôles indépendants. Le premier regarde comment Claude Code, l'outil que vous lancez dans un terminal, est configuré ; il n'a rien à voir avec Umber Finch. Le second ne concerne que l'application Claude Desktop.",
   "code_items": [
     "Le <strong>sandbox</strong> est-il activé pour les commandes, avec la protection des fichiers ? Une commande bloquée peut-elle simplement être relancée en dehors ?",
     "Les <strong>lectures et écritures hors du projet</strong> sont-elles bloquées pour les outils de fichiers de Claude, et votre version est-elle assez récente pour que ces réglages s'appliquent ?",
@@ -40,25 +35,46 @@
     "Quels <strong>serveurs MCP et hooks</strong> sont configurés ? Ils tournent hors sandbox, avec vos droits.",
     "<strong>Projet par projet</strong> : ce que les réglages propres à chaque dépôt ajoutent ou retirent."
   ],
-  "desktop_intro": "D'après <a href='{{url_support}}'>Anthropic</a>, un test antifraude a tourné dans Claude Desktop du 15 au 27 décembre 2026. L'entreprise indique y avoir mis fin et retirer son code de l'application. Le script cherche ce qu'il peut en rester :",
+  "desktop_intro": "Le script cherche ce qu'il peut rester <a href='#umber-finch'>du test «&nbsp;Umber Finch&nbsp;»</a>, qu'Anthropic a mené dans Claude Desktop du 15 au 27 décembre 2026 :",
   "desktop_items": [
     "si l'application installée <strong>contient encore le module</strong>, ou s'il s'agit d'une version dont il a été retiré ;",
     "les trois <strong>fichiers-traces</strong> que le test a pu laisser, avec ce que chacun montre et ne montre pas ;",
     "la <strong>ligne de journal</strong> écrite au démarrage du module."
   ],
-  "desktop_note": "Ne rien trouver ne prouve pas que le test n'a jamais tourné : les journaux s'effacent avec le temps. La signification de chaque trace vient de l'analyse publiée dans <a href='{{url_layoutxml}}'>LayoutXML/Umber-Finch-check</a>.",
-
+  "desktop_note": "Ne rien trouver ne prouve pas que le test n'a jamais tourné : les journaux s'effacent avec le temps.",
+  "uf_title": "Qu'était le test «&nbsp;Umber Finch&nbsp;»&nbsp;?",
+  "uf_intro": "«&nbsp;Umber Finch&nbsp;» est le nom d'un module, et des fichiers qu'il a laissés, issus d'un test antifraude qu'Anthropic a mené dans Claude Desktop en décembre 2026. Voici ce qu'en dit <a href='{{url_support}}'>la déclaration d'Anthropic</a> (en anglais).",
+  "uf_facts": [
+    "<strong>Quand et pour qui.</strong> Du 15 au 27 décembre 2026, sur moins de 10&nbsp;% des comptes Free, Pro, Max et Ultra utilisant l'application de bureau. Il n'a pas tourné sur les offres Team et Enterprise, sur les comptes API, ni dans Claude Code en terminal.",
+    "<strong>Pourquoi.</strong> Pour aider à repérer les comptes à l'origine d'une vague d'abus : de faux comptes créés en masse puis revendus.",
+    "<strong>Ce qu'il a collecté.</strong> Des informations sur l'ordinateur : identifiants de l'appareil (hachés sur l'ordinateur avant l'envoi, à une exception près qu'Anthropic dit avoir hachée avant de la conserver), matériel, réglages du système et de sécurité, réglages réseau comme l'usage d'un VPN, réglages régionaux, ordinateur géré ou accédé à distance, et présence de certains outils. Anthropic affirme n'avoir lu ni les conversations, ni les documents, ni ce qui était saisi.",
+    "<strong>Ce qu'Anthropic reconnaît.</strong> Que ce code était «&nbsp;plus large que ce que le test exigeait&nbsp;» et aurait pu permettre d'accéder à des données qui n'ont pas été collectées.",
+    "<strong>La suite.</strong> Le test est désactivé pour tout le monde, Anthropic dit supprimer les données collectées, et la mise à jour de Claude Desktop retire le code, désormais inactif (version {{desktop_fixed}} ou plus sur le canal «&nbsp;stable&nbsp;», celui par défaut).",
+    "<strong>Ailleurs.</strong> Anthropic indique que le test n'a jamais tourné dans Claude Code. Ses applications iOS et Android contenaient en revanche du code pour un test similaire, désactivé lui aussi et retiré par une prochaine mise à jour. Ce script ne peut pas vérifier un téléphone."
+  ],
+  "uf_signs_title": "Ce que le script appelle «&nbsp;code&nbsp;» et «&nbsp;traces&nbsp;»",
+  "uf_signs_intro": "Le <strong>code</strong>, c'est le module du test, livré à l'intérieur de l'application elle-même. Les <strong>traces</strong>, ce sont de petits fichiers, et une ligne de journal, que l'application a écrits sur votre ordinateur à mesure que la vérification avançait. Le script cherche ces cinq signes et n'affiche rien de leur contenu.",
+  "uf_col_sign": "Signe",
+  "uf_col_level": "Niveau",
+  "uf_col_meaning": "Ce qu'il vous apprend",
+  "uf_in_app": "dans l'application Claude Desktop",
+  "uf_in_data": "dans le dossier de données de l'application",
+  "uf_in_logs": "dans les journaux de l'application",
+  "uf_sign_code": "Le code est encore présent dans votre version de l'application. Anthropic l'a désactivé ; la mise à jour de l'application le retire.",
+  "uf_sign_requested": "L'application a demandé aux serveurs d'Anthropic s'il fallait lancer la vérification. Selon Anthropic, ce fichier seul ne signifie pas que la vérification a tourné ni que quoi que ce soit a été collecté.",
+  "uf_sign_activated": "Le module a été activé : le serveur avait envoyé la clé qui le déverrouille.",
+  "uf_sign_accepted": "Le serveur a accepté un rapport : la vérification est allée jusqu'au bout.",
+  "uf_sign_log": "Le module a démarré. Les journaux s'effacent avec le temps : ne pas trouver cette ligne ne prouve donc rien.",
+  "uf_sources": "Ce qui est dit ici du code et du premier fichier vient de <a href='{{url_support}}'>la déclaration d'Anthropic</a>. Les noms et la signification des autres traces viennent d'une analyse indépendante, <a href='{{url_layoutxml}}'>LayoutXML/Umber-Finch-check</a>, réalisée en lisant le code de l'application. Cette analyse précise aussi qu'un fichier absent n'exclut pas qu'un rapport ait été envoyé.",
   "reading_title": "Lire le résultat",
   "reading_intro": "Chaque projet ouvert avec Claude Code reçoit l'un de ces trois états.",
   "locked_text": "Le dossier est respecté par les fichiers et par les commandes : sandbox activé, pas de relance en dehors, lectures et écritures hors du projet bloquées, aucune commande exclue et aucun dossier supplémentaire.",
   "partial_text": "Une partie de ces protections est en place, mais pas toutes. Le rapport indique lesquelles manquent.",
   "open_text": "Aucune de ces protections ne s'applique au projet.",
   "levels_text": "Chaque ligne du rapport commence par un niveau : <span class='tag ok'>{{script.level_OK}}</span> rien à faire, <span class='tag info'>{{script.level_INFO}}</span> bon à savoir, <span class='tag warn'>{{script.level_WARN}}</span> à regarder, <span class='tag risk'>{{script.level_RISK}}</span> à corriger en premier. Le code de sortie vaut 0 quand il n'y a ni point d'attention ni risque, 1 sinon.",
-
   "settings_title": "Les réglages derrière «&nbsp;verrouillé&nbsp;»",
   "settings_intro": "Voici les réglages que le script recherche, ici dans <code>~/.claude/settings.json</code>. Chacun est décrit dans la <a href='{{url_settings}}'>référence des réglages de Claude Code</a> (en anglais).",
   "settings_note": "Ils sont volontairement stricts : une commande qui a réellement besoin d'un autre dossier sera refusée tant que vous ne l'autorisez pas. Attendez-vous à les ajuster à votre façon de travailler.",
-
   "limits_title": "Ce qu'il ne peut pas vous dire",
   "limits": [
     "Il vérifie la configuration, pas le comportement réel. Faites le court test manuel affiché à la fin du rapport.",
@@ -66,10 +82,8 @@
     "La documentation d'Anthropic précise elle-même que le sandbox Bash <a href='{{url_sandbox}}'>n'est pas une frontière de sécurité</a>. «&nbsp;Verrouillé&nbsp;» décrit vos réglages, ce n'est pas une garantie. Pour une vraie isolation, lancez Claude Code dans un <a href='{{url_sandbox_env}}'>conteneur ou une machine virtuelle</a>.",
     "Ne trouver aucune trace d'Umber Finch ne prouve pas qu'il n'a jamais tourné."
   ],
-
   "translate_title": "Dans votre langue",
   "translate_text": "Le script et cette page existent en : {{language_list}}. Ajouter une langue revient à traduire deux courts fichiers, et <a href='{{contributing_url}}'>le guide de contribution</a> explique comment.",
-
   "footer_license": "Logiciel libre, publié sous <a href='{{license_url}}'>licence MIT</a>. <a href='{{repo_url}}'>Code source et signalements sur GitHub</a>.",
   "footer_disclaimer": "Projet indépendant, sans lien avec Anthropic. Claude est une marque d'Anthropic.",
   "footer_privacy": "Cette page n'exécute aucun script et ne charge rien depuis un site tiers."
